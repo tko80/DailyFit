@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: macos-15
+    defaults:
+      run:
+        working-directory: DailyFit # project.yml က DailyFit/ ထဲမှာရှိမှသာ ထည့်ပါ؛ root မှာဆို ဖျက်ပါ
 
     steps:
       - name: Checkout Repository
@@ -17,7 +20,9 @@ jobs:
         run: brew install xcodegen
 
       - name: Generate Xcode Project
-        run: xcodegen generate
+        run: |
+          ls -la
+          xcodegen generate --spec project.yml
 
       - name: Build App (Unsigned)
         run: |
